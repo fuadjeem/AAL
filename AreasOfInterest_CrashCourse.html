@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yellow-Marked Topics — AAL1 &amp; SIBE Crash Course</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --text:#20293a; --muted:#647184;
+    --aal:#6d4fc2; --aal-soft:#f1ecfb; --sibe:#0f6e8c; --sibe-soft:#e3f2f6;
+    --border:#e1e6ec; --good:#166534; --good-soft:#eafaf0;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 18px 90px;}
+  header.top{padding:26px 18px;background:linear-gradient(135deg,#3a2f6b,#0f6e8c);color:#fff;}
+  header.top .wrap{padding:0;max-width:820px;}
+  .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin:0 0 6px;}
+  h1{margin:0 0 6px;font-size:24px;}
+  .sub{opacity:.92;font-size:14.5px;margin:0;max-width:620px;}
+  #search{width:100%;padding:12px 16px;font-size:15.5px;border:1px solid var(--border);border-radius:10px;margin:20px 0 6px;background:#fff;}
+  #count{font-size:12.5px;color:var(--muted);margin-bottom:14px;}
+  .jump{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 20px;}
+  .jump a{background:#fff;border:1px solid var(--border);border-radius:20px;padding:6px 14px;font-size:13px;text-decoration:none;color:var(--text);}
+  .jump a.aal{border-color:var(--aal);color:var(--aal);}
+  .jump a.sibe{border-color:var(--sibe);color:var(--sibe);}
+  h2.course{font-size:20px;margin:34px 0 4px;padding-bottom:8px;border-bottom:3px solid var(--border);scroll-margin-top:14px;}
+  h2.course.aal{color:var(--aal);border-color:var(--aal-soft);}
+  h2.course.sibe{color:var(--sibe);border-color:var(--sibe-soft);}
+  p.courseNote{color:var(--muted);font-size:13.5px;margin:0 0 16px;}
+  details.cat{background:transparent;margin:14px 0;}
+  details.cat > summary{cursor:pointer;font-weight:700;font-size:15px;padding:10px 14px;border-radius:10px;list-style:none;display:flex;align-items:center;gap:8px;}
+  details.cat > summary::-webkit-details-marker{display:none;}
+  details.cat > summary::before{content:"▸";display:inline-block;transition:transform .15s;font-size:12px;}
+  details.cat[open] > summary::before{transform:rotate(90deg);}
+  .aalcat > summary{background:var(--aal-soft);color:#3a2f6b;}
+  .sibecat > summary{background:var(--sibe-soft);color:#0a4f66;}
+  .catBody{padding:6px 4px 4px;}
+  .topic{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin:10px 0;}
+  .topic h3{margin:0 0 6px;font-size:15px;color:#20293a;}
+  .topic p{margin:6px 0;font-size:14.5px;}
+  .topic .formula{background:#f4f6f9;border-left:3px solid var(--muted);padding:8px 12px;margin:8px 0;border-radius:0 6px 6px 0;font-size:14px;overflow-x:auto;}
+  table.mini{width:100%;border-collapse:collapse;margin:8px 0;font-size:13.5px;}
+  table.mini th,table.mini td{border:1px solid var(--border);padding:6px 9px;text-align:left;}
+  table.mini th{background:#f4f6f9;}
+  details.qa{background:#f8fafb;border:1px solid var(--border);border-radius:8px;padding:8px 12px;margin:8px 0 2px;}
+  details.qa summary{cursor:pointer;font-weight:600;font-size:13.5px;color:#0a4f66;}
+  details.qa .a{background:var(--good-soft);border-left:3px solid var(--good);padding:7px 11px;border-radius:0 6px 6px 0;font-size:13.5px;margin-top:6px;}
+  .hidden{display:none !important;}
+  footer.note{margin-top:30px;font-size:12.5px;color:var(--muted);}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Yellow-highlighted exam topics</p>
+    <h1>AAL1 &amp; SIBE — Areas of Interest Crash Course</h1>
+    <p class="sub">Just the topics your instructors marked yellow, explained as simply as possible, with quick self-check questions. No slides — just the essentials.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <input id="search" type="text" placeholder="Search a topic (e.g. 'Bayes', 't-test', 'presbyacusis')...">
+  <div id="count"></div>
+  <div class="jump">
+    <a class="aal" href="#aal1">Jump to AAL1</a>
+    <a class="sibe" href="#sibe">Jump to SIBE (Statistics)</a>
+  </div>
+
+  <h2 class="course aal" id="aal1">AAL1 — Ambient Assisted Living</h2>
+  <p class="courseNote">Age-related sensory changes, activity recognition, and the classifiers used to detect activities from sensor data.</p>
+
+  <details class="cat aalcat" open>
+  <summary>Age-related sensory changes</summary>
+  <div class="catBody">
+
+  <div class="topic">
+    <h3>Presbyopia, Cataract, Glaucoma</h3>
+    <p>All three are common age-related eye conditions, but they affect vision differently:</p>
+    <table class="mini">
+      <tr><th>Condition</th><th>What changes (anatomy)</th><th>What you notice (function)</th><th>Design fix</th></tr>
+      <tr><td>Presbyopia</td><td>The eye's lens stiffens and loses flexibility</td><td>Can't focus on close objects (need reading glasses)</td><td>Larger fonts, allow zoom, keep text at arm's length distance in mock-ups</td></tr>
+      <tr><td>Cataract</td><td>The lens becomes cloudy/opaque</td><td>Blurry vision, faded colors, glare sensitivity</td><td>High contrast, avoid glossy/reflective screens, reduce glare</td></tr>
+      <tr><td>Glaucoma</td><td>Increased eye pressure damages the optic nerve</td><td>Loss of peripheral (side) vision first, "tunnel vision"</td><td>Put important info/alerts in the center of the screen, not the edges</td></tr>
+    </table>
+    <p><strong>Memory hook:</strong> Presbyopia = can't focus <em>near</em>. Cataract = everything looks <em>foggy</em>. Glaucoma = losing the <em>edges</em> of your vision.</p>
+    <details class="qa"><summary>Q: An older user keeps missing notification icons placed in the corner of a tablet screen. Which condition does this suggest, and why?</summary><div class="a">Glaucoma — it damages peripheral vision first, so icons placed away from the center (where central vision is still intact) are easily missed. The design fix is to move important alerts toward the center of the field of view.</div></details>
+  </div>
+
+  <div class="topic">
+    <h3>Presbyacusis (age-related hearing loss)</h3>
+    <p><strong>Anatomical change:</strong> hair cells in the cochlea (inner ear) that detect sound gradually die off and don't regenerate — high-frequency hair cells (at the cochlea's base) are damaged first and worst.</p>
+    <p><strong>Functional change:</strong> hearing loss starts with high-pitched sounds (like consonants "s", "f", "th", or high alert tones) while low-pitched sounds stay easier to hear.</p>
+    <p><strong>Design pattern:</strong> use lower-pitched alert tones, don't rely on high-frequency beeps alone, and pair sound alerts with a visual/vibration cue.</p>
+    <p><strong>The audiogram:</strong> a chart with frequency (Hz, low→high) on the x-axis and hearing threshold (dB needed to hear a tone) on the y-axis. A normal hearing curve stays flat and low (near 0 dB) across all frequencies. A presbyacusis curve droops downward at high frequencies — meaning much louder high-pitched sounds are needed before the person can hear them at all.</p>
+    <details class="qa"><summary>Q: Why do smoke alarms often go unnoticed by elderly people even when their "everyday" hearing seems fine?</summary><div class="a">Because presbyacusis affects high frequencies first, and most smoke alarms use a high-pitched beep (~3000+ Hz). Everyday speech is a mix of frequencies, so basic conversation can still seem "fine" while a pure high-pitch tone is effectively inaudible.</div></details>
+  </div>
+
+  </div>
+  </details>
+
+  <details class="cat aalcat">
+  <summary>Activity recognition</summary>
+  <div class="catBody">
+
+  <div class="topic">
+    <h3>Structures of activities: sequential, fuzzy, mixed</h3>
+    <p>Everyday activities (ADLs, like "making coffee" or "getting dressed") don't all follow the same internal pattern:</p>
+    <ul>
+      <li><strong>Sequential:</strong> steps must happen in a fixed order (e.g. you must open the fridge before taking milk out).</li>
+      <li><strong>Fuzzy:</strong> steps can happen in almost any order, or some steps can be skipped/repeated (e.g. tidying a room).</li>
+      <li><strong>Mixed:</strong> a combination — some parts of the activity are strict/ordered, other parts are flexible.</li>
+    </ul>
+    <p>This matters because a recognition system needs a different strategy depending on the structure — a strict sequence can use simple step-counting logic, while fuzzy activities need more flexible, probability-based reasoning.</p>
+    <details class="qa"><summary>Q: Why can't a simple "step 1, then step 2, then step 3" rule recognize a fuzzy activity?</summary><div class="a">Because in a fuzzy activity the steps can occur in different orders or be skipped, so a rigid fixed-sequence rule would fail to recognize valid (but reordered) versions of the same activity. Fuzzy/flexible activities need probabilistic or pattern-based recognition instead of strict order-matching.</div></details>
+  </div>
+
+  </div>
+  </details>
+
+  <details class="cat aalcat">
+  <summary>Activity classification (reasoning &amp; Bayes)</summary>
+  <div class="catBody">
+
+  <div class="topic">
+    <h3>A priori vs. a posteriori knowledge</h3>
+    <p><strong>A priori</strong> = knowledge you already have <em>before</em> looking at the data (e.g. "people usually make coffee in the morning" — a general rule or assumption). <strong>A posteriori</strong> = knowledge you gain <em>after</em> observing evidence/data (e.g. "the sensor just detected the kettle turning on, so coffee-making is likely happening now").</p>
+    <p>This maps directly onto Bayes' theorem: your a priori belief is the <em>prior</em>, and after seeing sensor evidence you update to an a posteriori belief (the <em>posterior</em>).</p>
+    <details class="qa"><summary>Q: In Bayes' theorem, which term represents "a priori" knowledge and which represents "a posteriori" knowledge?</summary><div class="a">The prior probability $P(\text{activity})$ is the a priori knowledge (belief before evidence). The posterior probability $P(\text{activity}|\text{data})$ is the a posteriori knowledge (belief after seeing the sensor evidence).</div></details>
+  </div>
+
+  <div class="topic">
+    <h3>Forward vs. backward chaining (synthesis vs. analysis)</h3>
+    <p><strong>Forward chaining</strong> starts from known facts (sensor data) and applies rules step by step until it reaches a conclusion — this is called a <strong>synthesis</strong> task, because you're building up a conclusion from raw data.</p>
+    <p><strong>Backward chaining</strong> starts from a hypothesis/goal (e.g. "is the person cooking?") and works backward, checking whether the available facts support it — this is called an <strong>analysis</strong> task, because you're testing/breaking down a specific hypothesis.</p>
+    <p>Gonzalez &amp; Dankel's forward-chaining scheme describes this as a repeating cycle: <em>match</em> facts against rules → <em>select</em> one rule to fire (conflict resolution) → <em>execute</em> the rule's action → update the facts → repeat.</p>
+    <details class="qa"><summary>Q: A system is asked "does the sensor data support the hypothesis that the person just took a shower?" Is this forward or backward chaining?</summary><div class="a">Backward chaining (an analysis task) — it starts from a specific hypothesis/goal and works backward to check whether the facts support it, rather than starting from raw facts and building up a conclusion.</div></details>
+  </div>
+
+  <div class="topic">
+    <h3>Rule-based reasoning: pros and cons</h3>
+    <table class="mini">
+      <tr><th>Advantages</th><th>Disadvantages</th></tr>
+      <tr><td>Transparent/explainable — you can see exactly why a decision was made</td><td>Brittle — fails on situations the rules didn't anticipate</td></tr>
+      <tr><td>Easy to encode expert/domain knowledge directly</td><td>Doesn't handle uncertainty or noisy sensor data well</td></tr>
+      <tr><td>Simple to implement and debug for small rule sets</td><td>Hard to scale and maintain as the number of rules grows (rules can conflict)</td></tr>
+    </table>
+    <details class="qa"><summary>Q: Why is rule-based reasoning a poor fit for noisy, uncertain sensor data compared to a probabilistic approach like Bayes?</summary><div class="a">Rule-based systems expect facts to be crisply true or false. Real sensor data is uncertain/noisy, so a rigid rule ("if kettle=ON then cooking=TRUE") breaks down when the sensor reading is ambiguous. A probabilistic approach like Bayes naturally represents degrees of belief/uncertainty instead of hard yes/no facts.</div></details>
+  </div>
+
+  <div class="topic">
+    <h3>Bayes' theorem for ADL recognition</h3>
+    <div class="formula">$$P(A \mid E) = \dfrac{P(E \mid A)\, P(A)}{P(E)}$$</div>
+    <p>Where $A$ = an activity (e.g. "cooking") and $E$ = the observed sensor evidence.</p>
+    <ul>
+      <li>$P(A)$ = <strong>prior</strong> — how likely this activity is in general (a priori knowledge)</li>
+      <li>$P(E|A)$ = <strong>likelihood</strong> — how likely we'd see this sensor evidence, given that this activity is happening</li>
+      <li>$P(E)$ = <strong>evidence</strong> — overall probability of seeing this sensor data, across all possible activities (a normalizing constant)</li>
+      <li>$P(A|E)$ = <strong>posterior</strong> — updated belief that this activity is happening, now that we've seen the evidence</li>
+    </ul>
+    <p><strong>Key idea:</strong> combine what you already believed (prior) with what the new sensor data tells you (likelihood) to get an updated, evidence-informed belief (posterior). This is exactly why it suits ADL recognition — sensor data is noisy, so you want a principled way to combine it with common-sense priors.</p>
+    <p><strong>Why it's good for ADL recognition:</strong> it handles uncertainty gracefully, can incorporate common-sense prior knowledge (e.g. "cooking is more likely at meal times"), and gives a probability rather than a rigid yes/no.</p>
+    <details class="qa"><summary>Q: If a sensor pattern is ambiguous (could fit two activities equally well from the likelihood alone), what breaks the tie in a Bayesian classifier?</summary><div class="a">The prior probability $P(A)$ — if the likelihoods are equal, whichever activity has the higher prior (i.e. is generally more common/likely at that time) will end up with the higher posterior probability.</div></details>
+  </div>
+
+  <div class="topic">
+    <h3>Steps from sensor data to ADL classification</h3>
+    <p>Turning raw sensor readings into "the person is cooking" is a pipeline, not a single step:</p>
+    <ol>
+      <li><strong>Raw sensor data:</strong> e.g. a stream of accelerometer values, contact-switch on/off events, power-meter readings.</li>
+      <li><strong>Data abstraction / feature extraction:</strong> raw signals are cleaned and turned into meaningful features (e.g. "kettle used", "cupboard opened") — this is the hard, noisy step, since one raw signal can mean different things in different contexts.</li>
+      <li><strong>Pattern / evidence combination:</strong> features are combined using a reasoning method (e.g. rule-based, or Bayes' theorem) to weigh how well the observed features match each candidate activity.</li>
+      <li><strong>Classification decision:</strong> the reasoning method outputs the most probable activity label (e.g. via MAP: highest posterior probability).</li>
+    </ol>
+    <p>This is essentially climbing from raw data up to meaning — often illustrated as an information pyramid (data → information → knowledge), since each step adds interpretation on top of the previous one.</p>
+    <details class="qa"><summary>Q: Why is the "data abstraction" step considered the hardest part of the ADL-recognition pipeline, rather than the final classification step?</summary><div class="a">Because raw sensor signals are ambiguous and noisy on their own — turning a raw signal into a meaningful feature (e.g. deciding a motion signal really means "chopping vegetables" and not something else) requires resolving that ambiguity. Once you have clean, meaningful features, the final classification/reasoning step (e.g. applying Bayes' theorem) is comparatively straightforward.</div></details>
+  </div>
+
+  <div class="topic">
+    <h3>MAP classifier, Maximum Likelihood classifier &amp; the independence assumption</h3>
+    <p><strong>MAP (Maximum A Posteriori) classifier:</strong> pick the activity $A$ that maximizes the full posterior $P(A|E) \propto P(E|A)P(A)$ — i.e. it uses <em>both</em> the likelihood and the prior.</p>
+    <p><strong>Maximum Likelihood (ML) classifier:</strong> pick the activity that maximizes just the likelihood $P(E|A)$, effectively assuming all activities are equally likely beforehand (ignoring/dropping the prior). Simpler, but throws away useful prior knowledge.</p>
+    <p><strong>Independence assumption ("naive Bayes"):</strong> when you have multiple sensor features ($E_1, E_2, ..., E_n$), computing their true joint likelihood is hard. The independence assumption simplifies this by assuming each feature is conditionally independent given the activity: $P(E_1,...,E_n|A) = P(E_1|A)\cdot P(E_2|A)\cdots P(E_n|A)$. This is often not strictly true in reality, but makes computation feasible and works well in practice.</p>
+    <details class="qa"><summary>Q: Two activities have identical likelihoods P(E|A) for the observed sensor data. What's the difference between what a MAP classifier and an ML classifier would predict?</summary><div class="a">The ML classifier would treat them as a tie (it ignores the prior). The MAP classifier would break the tie using the prior probability P(A) — it would pick whichever activity is generally more likely to occur, since MAP = likelihood × prior.</div></details>
+  </div>
+
+  <div class="topic">
+    <h3>Desirable properties of the Bayes classifier</h3>
+    <ul>
+      <li><strong>Statistically optimal:</strong> if the true probabilities are known, it minimizes the overall classification error rate.</li>
+      <li><strong>Incorporates prior knowledge:</strong> can bias decisions using common-sense/domain knowledge, not just raw data.</li>
+      <li><strong>Handles uncertainty naturally:</strong> outputs a probability/confidence, not just a hard label.</li>
+      <li><strong>Incremental / updatable:</strong> beliefs can be updated as new evidence arrives, rather than needing to start over.</li>
+    </ul>
+    <details class="qa"><summary>Q: In what sense is the Bayes classifier "optimal," and what does that optimality depend on?</summary><div class="a">It's optimal in that it minimizes classification error <em>if</em> the prior and likelihood probabilities used are the true, correct probabilities. In practice this optimality depends entirely on how accurately those probabilities were estimated from real data — inaccurate estimates mean the classifier is no longer guaranteed optimal.</div></details>
+  </div>
+
+  </div>
+  </details>
+
+  <details class="cat aalcat">
+  <summary>AAL — Signal processing &amp; evaluation</summary>
+  <div class="catBody">
+
+  <div class="topic">
+    <h3>K-Nearest Neighbor (K-NN) classifier</h3>
+    <p>A very simple classifier: to label a new, unknown data point, look at its <strong>K</strong> closest already-labeled points (its "neighbors") in feature space, and assign the new point the <strong>majority label</strong> among those neighbors. No formulas/training needed — it just compares distances.</p>
+    <p>Choosing $K$ matters: a small $K$ (e.g. 1) is sensitive to noise/outliers; a large $K$ smooths out noise but can blur the boundary between classes.</p>
+    <details class="qa"><summary>Q: If K=1 for a K-NN classifier, what determines the predicted label of a new point?</summary><div class="a">The label of the single closest training point in feature space — the new point simply "copies" the label of its nearest neighbor. This makes K=1 very sensitive to noisy or mislabeled individual data points.</div></details>
+  </div>
+
+  <div class="topic">
+    <h3>Confusion matrix, sensitivity, specificity, accuracy</h3>
+    <p>A confusion matrix compares predicted vs. actual class for a binary classifier (e.g. "activity happened" vs "didn't"):</p>
+    <table class="mini">
+      <tr><th></th><th>Actual: Positive</th><th>Actual: Negative</th></tr>
+      <tr><td><strong>Predicted: Positive</strong></td><td>True Positive (TP)</td><td>False Positive (FP)</td></tr>
+      <tr><td><strong>Predicted: Negative</strong></td><td>False Negative (FN)</td><td>True Negative (TN)</td></tr>
+    </table>
+    <div class="formula">
+      Sensitivity (recall) $= \dfrac{TP}{TP+FN}$ — of all real positives, how many did we catch?<br>
+      Specificity $= \dfrac{TN}{TN+FP}$ — of all real negatives, how many did we correctly rule out?<br>
+      Accuracy $= \dfrac{TP+TN}{TP+TN+FP+FN}$ — overall, what fraction did we get right?
+    </div>
+    <details class="qa"><summary>Q: A fall-detection system almost never misses a real fall, but frequently raises false alarms on ordinary movements. Is its sensitivity or specificity higher?</summary><div class="a">Sensitivity is high (it catches nearly all true falls, i.e. few false negatives). Specificity is low (it produces many false positives — flags non-falls as falls).</div></details>
+  </div>
+
+  </div>
+  </details>
+
+  <h2 class="course sibe" id="sibe">SIBE — Studies in Biomedical Engineering (Statistics)</h2>
+  <p class="courseNote">Descriptive statistics, diagnostic test evaluation, and the hypothesis-testing toolkit (z/t-tests, ANOVA).</p>
+
+  <details class="cat sibecat" open>
+  <summary>Descriptive statistics &amp; diagnostic testing</summary>
+  <div class="catBody">
+
+  <div class="topic">
+    <h3>Histogram &amp; stem-and-leaf plot</h3>
+    <p>Both show the <em>shape</em> of a data distribution (where values cluster, whether it's skewed, etc.), but differently:</p>
+    <ul>
+      <li><strong>Histogram:</strong> data is grouped into bins/intervals; bars show how many values fall in each bin. You lose the exact individual values.</li>
+      <li><strong>Stem-and-leaf plot:</strong> a text-based display where each data value is split into a "stem" (leading digit(s)) and "leaf" (last digit) — it shows the shape of the distribution <em>while keeping every original value visible</em>.</li>
+    </ul>
+    <details class="qa"><summary>Q: What's the main advantage of a stem-and-leaf plot over a histogram?</summary><div class="a">A stem-and-leaf plot preserves the actual individual data values (you can read every original number back out), while a histogram only shows counts per bin and loses the exact values.</div></details>
+  </div>
+
+  <div class="topic">
+    <h3>Boxplot (box-and-whisker plot)</h3>
+    <p>A compact visual summary of a dataset's spread, built from five numbers: minimum, first quartile (Q1), median, third quartile (Q3), and maximum. The "box" spans Q1 to Q3 (the interquartile range, IQR — the middle 50% of the data), with a line at the median. "Whiskers" extend to the smallest/largest values that aren't outliers; individual points beyond that are plotted as outliers.</p>
+    <details class="qa"><summary>Q: What does a boxplot with a very long whisker/box on one side (compared to the other) tell you about the data?</summary><div class="a">It indicates the data is skewed in that direction — e.g. a long upper whisker suggests a right-skewed distribution with some unusually high values pulling that side out.</div></details>
+  </div>
+
+  <div class="topic">
+    <h3>Measures of central tendency &amp; spread</h3>
+    <table class="mini">
+      <tr><th>Term</th><th>Meaning</th></tr>
+      <tr><td>Mean</td><td>Arithmetic average; sensitive to outliers</td></tr>
+      <tr><td>Median</td><td>Middle value when sorted; robust to outliers</td></tr>
+      <tr><td>Mode</td><td>Most frequently occurring value</td></tr>
+      <tr><td>Range</td><td>Max − Min</td></tr>
+      <tr><td>Percentile</td><td>Value below which a given % of data falls (e.g. 90th percentile)</td></tr>
+      <tr><td>Quartile</td><td>Percentiles at 25%, 50%, 75% (Q1, Q2=median, Q3)</td></tr>
+      <tr><td>Outlier</td><td>A value unusually far from the rest of the data (often defined as beyond 1.5×IQR from Q1/Q3)</td></tr>
+    </table>
+    <details class="qa"><summary>Q: A dataset has one extremely high outlier. Should you report the mean or the median as the "typical" value, and why?</summary><div class="a">The median — it is robust to outliers (it only depends on rank/position), while the mean would be pulled upward by the single extreme value and no longer represent a "typical" data point.</div></details>
+  </div>
+
+  <div class="topic">
+    <h3>Diagnostic testing (sensitivity, specificity, PPV/NPV)</h3>
+    <p>Same TP/TN/FP/FN table as before, but framed for a medical diagnostic test: <strong>sensitivity</strong> = probability the test is positive given the patient truly has the disease; <strong>specificity</strong> = probability the test is negative given the patient truly doesn't. Two more useful numbers here: <strong>PPV</strong> (positive predictive value) = if the test is positive, how likely is the patient actually sick; <strong>NPV</strong> (negative predictive value) = if the test is negative, how likely are they actually healthy. Unlike sensitivity/specificity, PPV/NPV depend on how common the disease is in the population being tested.</p>
+    <details class="qa"><summary>Q: Why can a test with 99% sensitivity and 99% specificity still have a low PPV?</summary><div class="a">If the disease is very rare in the tested population, even a small false-positive rate (1%) applied to a huge number of healthy people produces more false positives in absolute terms than true positives from the few actually-sick people — so PPV depends heavily on disease prevalence, not just sensitivity/specificity.</div></details>
+  </div>
+
+  <div class="topic">
+    <h3>ROC curve</h3>
+    <p>A Receiver Operating Characteristic (ROC) curve plots <strong>sensitivity</strong> (y-axis) against <strong>1 − specificity</strong> (x-axis) as you slide the decision threshold of a test across all possible values. It visualizes the trade-off: a stricter threshold reduces false positives but may miss true cases (and vice versa).</p>
+    <p><strong>Area Under the Curve (AUC):</strong> summarizes the whole curve in one number — AUC = 1.0 is a perfect test, AUC = 0.5 is no better than random guessing (a diagonal line).</p>
+    <details class="qa"><summary>Q: You have two candidate diagnostic tests: Test A has AUC = 0.95, Test B has AUC = 0.60. Which is the better overall test, and what would an AUC of exactly 0.5 mean?</summary><div class="a">Test A (AUC = 0.95) is far better — it discriminates diseased from healthy much more reliably across thresholds. AUC = 0.5 means the test performs no better than random chance (equivalent to flipping a coin).</div></details>
+  </div>
+
+  <div class="topic">
+    <h3>Method comparison: Bland-Altman &amp; Cohen's Kappa</h3>
+    <p><strong>Bland-Altman plot:</strong> used to compare two different measurement methods (e.g. a new blood-pressure cuff vs. the gold-standard device) on the <em>same</em> subjects. It plots the difference between the two methods' measurements (y-axis) against the average of the two measurements (x-axis) for each subject. This reveals bias (are the methods systematically different?) and the "limits of agreement" (how much they typically disagree by) — <em>not</em> whether they're correlated.</p>
+    <p><strong>Cohen's Kappa:</strong> measures agreement between two raters/methods for <em>categorical</em> data (e.g. two doctors independently classifying the same X-rays as "normal"/"abnormal"), correcting for the agreement you'd expect purely by chance. Kappa = 1 is perfect agreement, 0 is no better than chance.</p>
+    <details class="qa"><summary>Q: Why is a simple correlation coefficient not a good way to check if two measurement methods agree?</summary><div class="a">Two methods can be highly correlated (they move together / rank subjects the same way) while still being systematically and consistently different (a constant offset or scaling bias) — correlation doesn't detect this kind of disagreement. Bland-Altman specifically shows this bias and the spread of disagreement, which correlation would miss.</div></details>
+  </div>
+
+  </div>
+  </details>
+
+  <details class="cat sibecat">
+  <summary>Hypothesis testing toolkit</summary>
+  <div class="catBody">
+
+  <div class="topic">
+    <h3>Hypothesis testing basics &amp; general steps</h3>
+    <p>The goal: use sample data to decide whether there's enough evidence to reject a default assumption. The general recipe:</p>
+    <ol>
+      <li>State the <strong>null hypothesis</strong> $H_0$ (usually "no effect/no difference") and the <strong>alternative hypothesis</strong> $H_1$ (what you suspect is actually true).</li>
+      <li>Choose a <strong>significance level</strong> $\alpha$ (commonly 0.05) — your tolerance for wrongly rejecting a true $H_0$.</li>
+      <li>Compute a <strong>test statistic</strong> from your sample data (e.g. a t-value, z-value, F-value).</li>
+      <li>Compare it to a critical value (or compute a <strong>p-value</strong>).</li>
+      <li><strong>Decide:</strong> if $p < \alpha$ (or the statistic exceeds the critical value), reject $H_0$ in favor of $H_1$; otherwise, you fail to reject $H_0$ (this is <em>not</em> the same as proving $H_0$ true).</li>
+    </ol>
+    <details class="qa"><summary>Q: If your p-value is 0.03 and your significance level α is 0.05, what do you conclude?</summary><div class="a">Since p (0.03) < α (0.05), you reject the null hypothesis — the result is considered statistically significant at the 5% level.</div></details>
+  </div>
+
+  <div class="topic">
+    <h3>One-sided vs. two-sided; parametric vs. non-parametric</h3>
+    <p><strong>Two-sided test:</strong> checks for a difference in <em>either</em> direction (e.g. "is the mean different from 10?"). <strong>One-sided test:</strong> checks for a difference in one specific, pre-specified direction only (e.g. "is the mean <em>greater than</em> 10?") — easier to reach significance, but only valid if you genuinely only cared about that direction before seeing the data.</p>
+    <p><strong>Parametric tests</strong> (e.g. t-test, ANOVA) assume the data follows a specific distribution (usually normal) — more statistical power, but only valid if that assumption roughly holds. <strong>Non-parametric tests</strong> (e.g. Mann-Whitney U, Signed test) make no such distribution assumption (often rank-based instead) — safer for skewed/small/ordinal data, but slightly less powerful when the parametric assumptions actually do hold.</p>
+    <details class="qa"><summary>Q: Your sample is small and clearly not normally distributed. Should you lean toward a parametric or non-parametric test?</summary><div class="a">Non-parametric — since it doesn't assume a normal distribution, it remains valid even when that assumption is violated, unlike parametric tests such as the t-test or ANOVA.</div></details>
+  </div>
+
+  <div class="topic">
+    <h3>Comparing groups — which test do I use?</h3>
+    <p>The instructor's "comparing groups" topic is really about picking the right test for the situation. A simple decision guide:</p>
+    <table class="mini">
+      <tr><th>Situation</th><th>Parametric test</th><th>Non-parametric alternative</th></tr>
+      <tr><td>1 sample vs. a known value</td><td>One-sample t-test</td><td>Signed test</td></tr>
+      <tr><td>2 independent groups</td><td>Independent (unpaired) t-test</td><td>Mann-Whitney U test</td></tr>
+      <tr><td>2 paired/matched measurements (e.g. before/after)</td><td>Paired t-test</td><td>Signed test (on the paired differences)</td></tr>
+      <tr><td>3+ independent groups</td><td>ANOVA</td><td>(rank-based alternatives, e.g. Kruskal-Wallis)</td></tr>
+      <tr><td>Comparing two population proportions/large-sample means with known variance</td><td>z-test</td><td>—</td></tr>
+    </table>
+    <details class="qa"><summary>Q: You measure the same 20 patients' blood pressure before and after a treatment. Which test fits this design (assuming normality)?</summary><div class="a">A paired t-test — the same subjects are measured twice (before/after), so the two sets of measurements are dependent/paired, not independent groups.</div></details>
+  </div>
+
+  <div class="topic">
+    <h3>z-test vs. t-test</h3>
+    <p>Both test whether a sample mean differs from an expected value (or whether two means differ) — the difference is what you assume about the population's variance and sample size:</p>
+    <ul>
+      <li><strong>z-test:</strong> used when the population standard deviation is <em>known</em>, or the sample size is large (so the sample std closely approximates it, by the Central Limit Theorem).</li>
+      <li><strong>t-test:</strong> used when the population standard deviation is <em>unknown</em> and must be estimated from the sample — this extra uncertainty is why the t-distribution has "fatter tails" than the normal distribution, especially for small samples.</li>
+    </ul>
+    <div class="formula">
+      z-statistic: $z = \dfrac{\bar{x}-\mu_0}{\sigma/\sqrt{n}}$ &nbsp;&nbsp; t-statistic: $t = \dfrac{\bar{x}-\mu_0}{s/\sqrt{n}}$ (note: $s$ = sample std, not population $\sigma$)
+    </div>
+    <details class="qa"><summary>Q: As sample size n gets very large, why does the t-distribution start to look like the normal (z) distribution?</summary><div class="a">Because with a large sample, the sample standard deviation s becomes a very reliable estimate of the true population standard deviation σ, removing most of the extra uncertainty that gives the t-distribution its fatter tails — so it converges toward the standard normal shape.</div></details>
+  </div>
+
+  <div class="topic">
+    <h3>t-test versions: paired, unpaired, one-sample</h3>
+    <table class="mini">
+      <tr><th>Version</th><th>Use when...</th></tr>
+      <tr><td>One-sample t-test</td><td>Comparing one group's mean to a fixed known/expected value</td></tr>
+      <tr><td>Independent (unpaired) t-test</td><td>Comparing means of two separate, unrelated groups (e.g. treatment vs. control, different subjects)</td></tr>
+      <tr><td>Paired t-test</td><td>Comparing two measurements taken on the <em>same</em> subjects (e.g. before vs. after)</td></tr>
+    </table>
+    <details class="qa"><summary>Q: Why does a paired t-test typically have more statistical power than an unpaired t-test with the same number of measurements?</summary><div class="a">Because pairing removes between-subject variability (each subject acts as their own control) — the test focuses only on the within-subject change, which reduces noise and makes it easier to detect a true effect.</div></details>
+  </div>
+
+  <div class="topic">
+    <h3>t-table usage</h3>
+    <p>To find the critical value for a t-test: (1) decide your significance level $\alpha$ (e.g. 0.05) and whether the test is one- or two-sided, (2) calculate the <strong>degrees of freedom (df)</strong> — for example, $df = n-1$ for a one-sample or paired t-test, — (3) look up the row for that df and the column for that $\alpha$ in the t-table to get the critical t-value, (4) compare your computed t-statistic to it: if $|t_{computed}| > t_{critical}$, reject $H_0$.</p>
+    <details class="qa"><summary>Q: What two things do you need to know before you can look up a value in a t-table?</summary><div class="a">The degrees of freedom (df) and the significance level α (plus whether the test is one-sided or two-sided, which determines which column to read).</div></details>
+  </div>
+
+  <div class="topic">
+    <h3>ANOVA (Analysis of Variance)</h3>
+    <p><strong>General idea:</strong> ANOVA compares the means of <strong>three or more</strong> groups at once, without needing to run many separate t-tests (which would inflate the chance of a false positive). It asks: is the variability <em>between</em> group means larger than the variability <em>within</em> each group (i.e., just random noise)?</p>
+    <div class="formula">
+      F-statistic $= \dfrac{\text{between-group variance}}{\text{within-group variance}} = \dfrac{MS_{between}}{MS_{within}}$
+    </div>
+    <p>A large F-value means the group means differ more than you'd expect from random chance alone → likely a real effect.</p>
+    <p><strong>Degrees of freedom:</strong> with $k$ groups and $N$ total observations: $df_{between} = k - 1$, $df_{within} = N - k$, $df_{total} = N - 1$.</p>
+    <p>Note: a significant ANOVA result tells you <em>at least one</em> group differs from another, but not <em>which</em> ones — that requires a follow-up ("post-hoc") test.</p>
+    <details class="qa"><summary>Q: Why use ANOVA instead of just running a t-test on every pair of groups when comparing 5 groups?</summary><div class="a">Running many pairwise t-tests inflates the overall chance of a false positive (Type I error) — the more comparisons you run, the more likely one appears "significant" purely by chance. ANOVA tests all groups simultaneously with one test, controlling the overall error rate.</div></details>
+    <details class="qa"><summary>Q: With k=4 groups and N=40 total subjects, what are df_between and df_within?</summary><div class="a">df_between = k − 1 = 3. df_within = N − k = 40 − 4 = 36.</div></details>
+  </div>
+
+  </div>
+  </details>
+
+  <footer class="note">Source: yellow highlights in AAL1_Areas_of_Interest.pdf and SIBE_Areas_of_Interest.pdf. Explanations are written from general domain knowledge at a basic/intro level — cross-check any calculation-heavy formulas against your own lecture notes before the exam.</footer>
+</div>
+
+<script>
+const input = document.getElementById('search');
+const topics = Array.from(document.querySelectorAll('.topic'));
+const cats = Array.from(document.querySelectorAll('details.cat'));
+const count = document.getElementById('count');
+function update(){
+  const q = input.value.trim().toLowerCase();
+  let shown = 0;
+  topics.forEach(t => {
+    const match = !q || t.textContent.toLowerCase().includes(q);
+    t.classList.toggle('hidden', !match);
+    if(match) shown++;
+  });
+  if(q){
+    cats.forEach(c => {
+      const anyVisible = Array.from(c.querySelectorAll('.topic')).some(t => !t.classList.contains('hidden'));
+      c.open = anyVisible;
+      c.classList.toggle('hidden', !anyVisible);
+    });
+  } else {
+    cats.forEach(c => c.classList.remove('hidden'));
+  }
+  count.textContent = q ? (shown + ' topic(s) match') : '';
+}
+input.addEventListener('input', update);
+</script>
+</body>
+</html>
